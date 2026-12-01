@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Esta línea es la clave para que la página se adapte a móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atardecer en el lago</title>
+  <style>
+    :root {
+      --fondo: #14213d;
+      --superficie: #1d2f55;
+      --texto: #f3efe6;
+      --texto-suave: #b9c3d9;
+      --acento: #f4a259;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    /* Contenedor: ocupa todo el ancho en móvil y se limita en pantallas grandes */
+    .tarjeta {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr;          /* móvil: una columna */
+      gap: clamp(1rem, 3vw, 2rem);
+      background: var(--superficie);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Navegador de escritorio / tablet: dos columnas */
+    @media (min-width: 768px) {
+      .tarjeta {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+      }
+    }
+
+    /* La imagen se escala al ancho de su contenedor y mantiene su proporción */
+    .tarjeta img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .contenido {
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+    @media (min-width: 768px) {
+      .contenido { padding-left: 0; }
+    }
+
+    h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(1.6rem, 4vw + .5rem, 2.8rem);  /* tamaño fluido */
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+      color: var(--texto-suave);
+      font-size: clamp(1rem, 1vw + .8rem, 1.15rem);
+    }
+
+    audio {
+      width: 100%;                 /* el reproductor se ajusta al ancho disponible */
+      display: block;
+    }
+
+    audio:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 3px;
+    }
+
+    .nota {
+      margin: 1rem 0 0;
+      font-size: .85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+
+    <!-- IMAGEN: cambia el src por tu propia foto, por ejemplo src="mi-foto.jpg" -->
+    <img
+      alt="Paisaje de montañas y lago al atardecer con un sol anaranjado"
+      width="800" height="600"
+      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='c' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%231b2a5c'/><stop offset='.55' stop-color='%23c0507a'/><stop offset='1' stop-color='%23f4a259'/></linearGradient><linearGradient id='l' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23e08a5a'/><stop offset='1' stop-color='%231b2a5c'/></linearGradient></defs><rect width='800' height='600' fill='url(%23c)'/><circle cx='400' cy='330' r='80' fill='%23ffd08a'/><path d='M0 380 L120 260 L220 340 L330 230 L450 360 L560 270 L680 350 L800 290 L800 420 L0 420Z' fill='%23402a5e'/><path d='M0 420 L100 340 L210 400 L320 330 L440 410 L560 350 L700 410 L800 370 L800 440 L0 440Z' fill='%232a2150'/><rect y='420' width='800' height='180' fill='url(%23l)'/><rect x='360' y='440' width='80' height='8' rx='4' fill='%23ffd08a' opacity='.7'/><rect x='375' y='465' width='50' height='6' rx='3' fill='%23ffd08a' opacity='.5'/><rect x='388' y='486' width='24' height='5' rx='2.5' fill='%23ffd08a' opacity='.35'/></svg>">
+
+    <section class="contenido">
+      <h1>Atardecer en el lago</h1>
+      <p>Esta página se adapta sola: en el navegador muestra imagen y texto lado a lado, y en el móvil los apila en una sola columna.</p>
+
+      <!-- AUDIO: cambia el src por tu archivo, por ejemplo src="mi-audio.mp3" -->
+      <audio id="audio" controls preload="metadata" aria-label="Sonido ambiente">
+        Tu navegador no admite el elemento de audio.
+      </audio>
+      <p class="nota">Audio de ejemplo generado en el navegador. Sustitúyelo por tu archivo .mp3 o .wav.</p>
+    </section>
+
+  </main>
+
+  <script>
+    // Genera un audio de ejemplo (acorde suave de 8 s) para que funcione sin archivos externos.
+    // Si usas tu propio audio, elimina este script y pon el src en la etiqueta <audio>.
+    (function () {
+      var audio = document.getElementById('audio');
+      var rate = 22050, seg = 8, n = rate * seg;
+      var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+
+      function txt(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
+      txt(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); txt(8, 'WAVE'); txt(12, 'fmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+      v.setUint16(32, 2, true); v.setUint16(34, 16, true); txt(36, 'data'); v.setUint32(40, n * 2, true);
+
+      var notas = [220, 277.18, 329.63, 440]; // La menor/mayor suave
+      for (var i = 0; i < n; i++) {
+        var t = i / rate, s = 0;
+        for (var k = 0; k < notas.length; k++) {
+          s += Math.sin(2 * Math.PI * notas[k] * t) * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.15 * t + k));
+        }
+        var env = Math.min(1, t / 1.5, (seg - t) / 1.5); // entrada y salida suaves
+        v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s / 5 * env)) * 32767, true);
+      }
+      audio.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    })();
+  </script>
+</body>
+</html>
