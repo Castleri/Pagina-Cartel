@@ -107,39 +107,12 @@
       <p>Esta página se adapta sola: en el navegador muestra imagen y texto lado a lado, y en el móvil los apila en una sola columna.</p>
 
       <!-- AUDIO: cambia el src por tu archivo, por ejemplo src="mi-audio.mp3" -->
-      <audio id="audio" controls preload="metadata" aria-label="Sonido ambiente">
+      <audio id="audio" controls preload="metadata" aria-label="Sonido ambiente" src="media/FlipTheCoin.mp3">
         Tu navegador no admite el elemento de audio.
       </audio>
       <p class="nota">Audio de ejemplo generado en el navegador. Sustitúyelo por tu archivo .mp3 o .wav.</p>
     </section>
 
   </main>
-
-  <script>
-    // Genera un audio de ejemplo (acorde suave de 8 s) para que funcione sin archivos externos.
-    // Si usas tu propio audio, elimina este script y pon el src en la etiqueta <audio>.
-    (function () {
-      var audio = document.getElementById('audio');
-      var rate = 22050, seg = 8, n = rate * seg;
-      var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-
-      function txt(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
-      txt(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); txt(8, 'WAVE'); txt(12, 'fmt ');
-      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-      v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
-      v.setUint16(32, 2, true); v.setUint16(34, 16, true); txt(36, 'data'); v.setUint32(40, n * 2, true);
-
-      var notas = [220, 277.18, 329.63, 440]; // La menor/mayor suave
-      for (var i = 0; i < n; i++) {
-        var t = i / rate, s = 0;
-        for (var k = 0; k < notas.length; k++) {
-          s += Math.sin(2 * Math.PI * notas[k] * t) * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.15 * t + k));
-        }
-        var env = Math.min(1, t / 1.5, (seg - t) / 1.5); // entrada y salida suaves
-        v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s / 5 * env)) * 32767, true);
-      }
-      audio.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-    })();
-  </script>
 </body>
 </html>
