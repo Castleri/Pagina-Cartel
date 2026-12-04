@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Esta línea es la clave para que la página se adapte a móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atardecer en el lago</title>
+  <style>
+    :root {
+      --fondo: #14213d;
+      --superficie: #1d2f55;
+      --texto: #f3efe6;
+      --texto-suave: #b9c3d9;
+      --acento: #f4a259;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    /* Contenedor: ocupa todo el ancho en móvil y se limita en pantallas grandes */
+    .tarjeta {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr;          /* móvil: una columna */
+      gap: clamp(1rem, 3vw, 2rem);
+      background: var(--superficie);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Navegador de escritorio / tablet: dos columnas */
+    @media (min-width: 768px) {
+      .tarjeta {
+        grid-template-columns: 1fr;
+        align-items: center;
+      }
+    }
+
+    /* La imagen se escala al ancho de su contenedor y mantiene su proporción */
+    .tarjeta img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .contenido {
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+    @media (min-width: 768px) {
+      .contenido { padding-left: 2vw; }
+    }
+
+    h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(1.6rem, 4vw + .5rem, 2.8rem);  /* tamaño fluido */
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+      color: var(--texto-suave);
+      font-size: clamp(1rem, 1vw + .8rem, 1.15rem);
+    }
+
+    audio {
+      width: 100%;                 /* el reproductor se ajusta al ancho disponible */
+      display: block;
+    }
+
+    audio:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 3px;
+    }
+
+    .nota {
+      margin: 1rem 0 0;
+      font-size: .85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+
+    <section class="contenido">
+      <!-- AUDIO: cambia el src por tu archivo, por ejemplo src="mi-audio.mp3" -->
+      <audio id="audio" controls preload="metadata" aria-label="Sonido ambiente" src="../media/AudioSistemasDigitales.mp3">
+        Tu navegador no admite el elemento de audio.
+      </audio>
+    </section>
+
+  </main>
+</body>
+</html>
